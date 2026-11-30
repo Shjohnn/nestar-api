@@ -1,8 +1,32 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "src",
+  "sourceRoot": "apps/nestart-api/src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "builder": "rspack",
+    "tsConfigPath": "apps/nestart-api/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/nestart-api",
+  "projects": {
+    "nestar-batch": {
+      "type": "application",
+      "root": "apps/nestar-batch",
+      "entryFile": "main",
+      "sourceRoot": "apps/nestar-batch/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/nestar-batch/tsconfig.app.json"
+      }
+    },
+    "nestart-api": {
+      "type": "application",
+      "root": "apps/nestart-api",
+      "entryFile": "main",
+      "sourceRoot": "apps/nestart-api/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/nestart-api/tsconfig.app.json"
+      }
+    }
   }
 }
