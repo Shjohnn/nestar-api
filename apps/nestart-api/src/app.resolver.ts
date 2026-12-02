@@ -1,6 +1,6 @@
-import { Query, Resolver } from '@nestjs/graphql';
+  import { Query, Resolver } from '@nestjs/graphql';
 
-@Resolver()
+@Resolver() //decorator  graphql uchun 
 export class AppResolver {
 	@Query(() => String)
 	public sayHello(): string {

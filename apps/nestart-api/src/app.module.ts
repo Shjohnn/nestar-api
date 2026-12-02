@@ -11,12 +11,12 @@ import { DatabaseModule } from './database/database.module';
 
 @Module({
 	imports: [
-		ConfigModule.forRoot(),
+		ConfigModule.forRoot(),  //.env file is loaded automatically 
 		GraphQLModule.forRoot({
-			driver: ApolloDriver,
+			driver: ApolloDriver, 
 			playground: true,
 			uploads: false,
-			autoSchemaFile: true,
+			autoSchemaFile: true, 
 		}),
 		ComponentsModule,
 		DatabaseModule,
