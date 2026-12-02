@@ -32,6 +32,7 @@ const MemberSchema = new Schema(
 			index: { unique: true, sparse: true },
 			required: true,
 		},
+        
 
 		memberPassword: {
 			type: String,
