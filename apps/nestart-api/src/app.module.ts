@@ -9,10 +9,10 @@ import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
 
 
-@Module({
+@Module({// decoratorlar
 	imports: [
 		ConfigModule.forRoot(),  //.env file is loaded automatically 
-		GraphQLModule.forRoot({
+		GraphQLModule.forRoot({  //rest api mas graphql api yasaladi
 			driver: ApolloDriver, 
 			playground: true,
 			uploads: false,
