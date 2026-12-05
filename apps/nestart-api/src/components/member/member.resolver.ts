@@ -6,14 +6,16 @@ import { Member } from '../../libs/dto/member/member.js';
 
 @Resolver()
 export class MemberResolver {
-	constructor(private readonly memberService: MemberService) {}
+	constructor(private readonly memberService: MemberService) {} 
+    //dependency injection :NestJS MemberService obyektini avtomatik yaratib beradi.
+
 
 	@Mutation(() => Member)
 	@UsePipes(ValidationPipe)
 	public async signup(@Args('input') input: MemberInput): Promise<Member> {
 		try {
 			console.log('Mutation signup');
-			return this.memberService.singup(input);
+			return this.memberService.signup(input);
 		} catch (err) {
 			console.log('Error, signup:', err);
 			throw new InternalServerErrorException(err);

@@ -1,0 +1,29 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |-
+  mutation Signup($input: MemberInput!) {
+      signup(input: $input) {
+          memberPhone
+          memberNick
+          memberType
+          memberStatus
+      }
+  }
+variables: "{\r
+
+  \  \"input\": {\r
+
+  \    \"memberPhone\": \"010123456781\",\r
+
+  \    \"memberNick\": \"shukurjona\",\r
+
+  \    \"memberPassword\": \"12345678d\"\r
+
+  \  }\r
+
+  }"
+settings: {}
+schema:
+  source: auto
+order: 2000

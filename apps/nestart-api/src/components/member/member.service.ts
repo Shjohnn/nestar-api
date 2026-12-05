@@ -10,7 +10,7 @@ import { Message } from '../../libs/enums/common.enum.js';
 export class MemberService {
 	constructor(@InjectModel('Member') private readonly memberModel: Model<Member>) {}
 
-	public async singup(input: MemberInput): Promise<Member> {
+	public async signup(input: MemberInput): Promise<Member> {
 		//TODO hash password
 
 		try {

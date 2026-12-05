@@ -1,0 +1,37 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  mutation Login {
+      login(input: null) {
+          _id
+          memberType
+          memberStatus
+          memberAuthType
+          memberPhone
+          memberNick
+          memberFullName
+          memberImage
+          memberAddress
+          memberDesc
+          memberProperties
+          memberArticles
+          memberFollowers
+          memberFollowings
+          memberPoints
+          memberLikes
+          memberViews
+          memberComments
+          memberRank
+          memberWarnings
+          memberBlocks
+          deletedAt
+          createdAt
+          updatedAt
+      }
+  }
+variables: ""
+settings: {}
+schema:
+  source: auto
+order: 1000
