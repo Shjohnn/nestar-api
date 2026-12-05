@@ -23,6 +23,6 @@ import { MemberResolver } from './components/member/member.resolver';
 		DatabaseModule,
 	],
 	controllers: [AppController], //aslida kerak emas faqat test uchun qoldirildi
-	providers: [AppService, AppResolver, MemberResolver], // aslida kerak emas faqat test uchun qoldirildi
+	providers: [AppService, AppResolver], // aslida kerak emas faqat test uchun qoldirildi
 })
 export class AppModule {}
