@@ -11,7 +11,7 @@ export class MemberService {
 	constructor(@InjectModel('Member') private readonly memberModel: Model<Member>) {}
 
 	public async singup(input: MemberInput): Promise<Member> {
-		//TODO bcrypt
+		//TODO hash password
 
 		try {
 			const result = await this.memberModel.create(input);
@@ -37,7 +37,7 @@ export class MemberService {
 		}
 
 
-        
+
 		// TODO: compare passwwords:
 		const isMatch = memberPassword == response.memberPassword;
 		if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
