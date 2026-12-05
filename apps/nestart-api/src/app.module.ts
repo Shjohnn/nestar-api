@@ -7,6 +7,7 @@ import { ApolloDriver } from '@nestjs/apollo';
 import { AppResolver } from './app.resolver.js';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
+import { MemberResolver } from './components/member/member.resolver';
 
 
 @Module({// decoratorlar
@@ -21,7 +22,7 @@ import { DatabaseModule } from './database/database.module';
 		ComponentsModule,
 		DatabaseModule,
 	],
-	controllers: [AppController],
-	providers: [AppService, AppResolver],
+	controllers: [AppController], //aslida kerak emas faqat test uchun qoldirildi
+	providers: [AppService, AppResolver, MemberResolver], // aslida kerak emas faqat test uchun qoldirildi
 })
 export class AppModule {}
