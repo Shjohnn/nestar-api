@@ -7,7 +7,6 @@ import { ApolloDriver } from '@nestjs/apollo';
 import { AppResolver } from './app.resolver.js';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
-import { MemberResolver } from './components/member/member.resolver';
 
 
 @Module({// decoratorlar
