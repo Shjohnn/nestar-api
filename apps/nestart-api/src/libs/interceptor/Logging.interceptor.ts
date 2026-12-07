@@ -39,3 +39,8 @@ export class LoggingInterceptor implements NestInterceptor {
 		return JSON.stringify(context).slice(0, 76);
 	}
 }
+
+
+
+
+
