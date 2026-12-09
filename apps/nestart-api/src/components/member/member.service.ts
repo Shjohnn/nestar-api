@@ -20,6 +20,8 @@ export class MemberService {
 		try {
 			const result = await this.memberModel.create(input);
 			//TODO Authentication with token
+			result.accessToken = await this.authService.createToken(result);
+			console.log(result);
 			return result;
 		} catch (err) {
 			console.log('Error, Service.model:', err);
@@ -48,6 +50,9 @@ public async login(input: LoginInput): Promise<Member> {
 		response.memberPassword
 	);
 	if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
+
+	delete response.memberPassword;
+	response.accessToken = await this.authService.createToken(response);
 	return response;
 }
 
