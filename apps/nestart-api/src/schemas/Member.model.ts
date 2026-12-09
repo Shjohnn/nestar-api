@@ -44,7 +44,7 @@ const MemberSchema = new Schema(
 			type: String,
 		},
 
-		memberImage: {
+		memberIdmage: {
 			type: String,
 			default: '',
 		},
