@@ -63,4 +63,12 @@ public async login(input: LoginInput): Promise<Member> {
 	public async getMember(): Promise<string> {
 		return 'getMember executed';
 	}
+
+	public async updateMemberByAdmin(): Promise<string> {
+		return 'updateMemberByAdmin executed';
+	}
+
+	public async getMemberByAdmin(): Promise<string> {
+		return 'getMemberByAdmin executed';
+	}
 }

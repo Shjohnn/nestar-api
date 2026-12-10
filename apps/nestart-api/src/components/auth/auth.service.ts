@@ -19,13 +19,12 @@ export class AuthService {
     }
        
     public async createToken(member: Member): Promise<string> {
-	const m: any = member;
+	console.log('member:', member);
 	const payload: T = {};
 
-	Object.keys(m['_doc'] ? m['_doc'] : m).map((ele) => {
-		payload[`${ele}`] = m[`${ele}`];
+	Object.keys(member['_doc'] ? member['_doc'] : member).map((ele) => {
+		payload[`${ele}`] = member[`${ele}`];
 	});
-    delete payload['memberPassword'];
 
 	return await this.jwtService.signAsync(payload);
 }
