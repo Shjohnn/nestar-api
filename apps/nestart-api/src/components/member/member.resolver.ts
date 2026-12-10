@@ -6,6 +6,8 @@ import { Member } from '../../libs/dto/member/member.js';
 import { AuthGuard } from '../auth/guards/auth.guard.js';
 import { AuthMember } from '../auth/decorators/authMember.decorator.js';
 import { ObjectId } from 'bson';
+import { MemberType } from '../../libs/enums/member.enum.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @Resolver()
 export class MemberResolver {
@@ -43,6 +45,15 @@ export class MemberResolver {
 		return `hi ${memberNick}, you are authenticated!`;
 	}
 
+	@Roles(MemberType.AGENT,MemberType.ADMIN)
+	@UseGuards(AuthGuard)
+	@Mutation(() => String)
+	public async checkAuthRoles(@AuthMember() authMember:Member): Promise<string> {
+		console.log('Mutation checkAuth');
+		console.log('checkAuthRoles authMember:', authMember);
+		return `hi ${authMember.memberNick}, you are ${authMember.memberType}!`;
+	}
+
 	@Query(() => String)
 	public async getMember(): Promise<string> {
 		console.log('Query getMember');
@@ -52,7 +63,8 @@ export class MemberResolver {
 	//ADMIN
 
 	//Authorization
-
+	@Roles(MemberType.ADMIN)
+	@UseGuards(AuthGuard)
 	@Mutation(() => String)
 	public async getAllMembersByAdmin(): Promise<string> {
 		console.log('Mutation getAllMembersByAdmin');
