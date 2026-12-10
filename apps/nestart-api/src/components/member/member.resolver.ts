@@ -1,8 +1,11 @@
 import { Mutation, Resolver, Query, Args } from '@nestjs/graphql';
 import { MemberService } from './member.service.js';
-import { InternalServerErrorException, UsePipes, ValidationPipe } from '@nestjs/common';
+import { InternalServerErrorException, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input.js';
 import { Member } from '../../libs/dto/member/member.js';
+import { AuthGuard } from '../auth/guards/auth.guard.js';
+import { AuthMember } from '../auth/decorators/authMember.decorator.js';
+import { ObjectId } from 'bson';
 
 @Resolver()
 export class MemberResolver {
@@ -24,10 +27,20 @@ export class MemberResolver {
 		
 	}
  //Authentication
+ @UseGuards(AuthGuard)
 	@Mutation(() => String)
-	public async updateMember(): Promise<string> {
+	public async updateMember(@AuthMember('_id') memberId:ObjectId): Promise<string> {
 		console.log('Mutation updateMember');
+		console.log(typeof memberId);
 		return this.memberService.updateMember();
+	}
+
+	 @UseGuards(AuthGuard)
+	@Mutation(() => String)
+	public async checkAuth(@AuthMember('memberNick') memberNick:string): Promise<string> {
+		console.log('Mutation checkAuth');
+		console.log('memberNick:', memberNick);
+		return `hi ${memberNick}, you are authenticated!`;
 	}
 
 	@Query(() => String)
