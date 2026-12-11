@@ -1,11 +1,11 @@
 import { Field, Int, ObjectType } from '@nestjs/graphql';
-import type { ObjectId } from 'mongoose';
-import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum.js';
+import * as mongoose from 'mongoose';
+import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 
 @ObjectType()
 export class Member {
 	@Field(() => String)
-	_id: ObjectId;
+	_id: mongoose.ObjectId;
 
 	@Field(() => MemberType)
 	memberType: MemberType;
@@ -17,24 +17,24 @@ export class Member {
 	memberAuthType: MemberAuthType;
 
 	@Field(() => String)
-	memberPhone: String;
+	memberPhone: string;
 
 	@Field(() => String)
-	memberNick: String;
+	memberNick: string;
 
 	memberPassword?: string;
 
 	@Field(() => String, { nullable: true })
-	memberFullName?: String;
+	memberFullName?: string;
 
 	@Field(() => String)
-	memberImage: String;
+	memberImage: string;
 
 	@Field(() => String, { nullable: true })
-	memberAddress?: String;
+	memberAddress?: string;
 
 	@Field(() => String, { nullable: true })
-	memberDesc?: String;
+	memberDesc?: string;
 
 	@Field(() => Int)
 	memberProperties: number;
@@ -72,12 +72,27 @@ export class Member {
 	@Field(() => Date, { nullable: true })
 	deletedAt?: Date;
 
-  @Field(() => Date)
-	createdAt: Date;
+	@Field(() => Date)
+	createdAt?: Date;
 
-  @Field(() => Date)
+	@Field(() => Date)
 	updatedAt?: Date;
-	
-@Field(()=> String, { nullable: true })
-accessToken?: string;
+
+	@Field(() => String, { nullable: true })
+	accessToken?: string;
+}
+
+@ObjectType()
+export class TotalCounter {
+	@Field(() => Int, { nullable: true })
+	total: number;
+}
+
+@ObjectType()
+export class Members {
+	@Field(() => [Member])
+	list: Member[];
+
+	@Field(() => [TotalCounter], { nullable: true })
+	metaCounter: TotalCounter[];
 }

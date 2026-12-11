@@ -1,18 +1,17 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, ObjectId } from 'mongoose';
-import { Member } from '../../libs/dto/member/member.js';
+import { Member, Members } from '../../libs/dto/member/member.js';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input.js';
-import { MemberStatus } from '../../libs/enums/member.enum.js';
-import { Message } from '../../libs/enums/common.enum.js';
+import { MemberStatus,MemberType } from '../../libs/enums/member.enum.js';
+import { Message ,Direction } from '../../libs/enums/common.enum.js';
 import { AuthService } from '../auth/auth.service.js';
 import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 import type { T } from '../../libs/types/common.js';
 import { ViewService } from '../view/view.service.js';
 import { aw, V } from 'vitest/dist/chunks/reporters.nr4dxCkA.js';
 import { ViewGroup } from '../../libs/enums/view.enum.js';
-import { a } from 'vitest/dist/chunks/suite.B2jumIFP.js';
-
+import { AgentsInquiry, MembersInquiry } from '../../libs/dto/member/member.input.js';
 
 @Injectable()
 export class MemberService {
@@ -102,7 +101,33 @@ public async login(input: LoginInput): Promise<Member> {
     targetMember.memberViews++;
   }
 }
+//meLiked
+//meFollowed
 	return targetMember;
+	}
+
+		public async getAgents(memberId: ObjectId, input: AgentsInquiry): Promise<Members> {
+		const { text } = input.search;
+		const match: T = { memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE };
+		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
+
+		if (text) match.memberNick = { $regex: new RegExp(text, 'i') };
+		console.log('match:', match);
+
+		const result = await this.memberModel
+			.aggregate([
+				{ $match: match },
+				{ $sort: sort },
+				{
+					$facet: {
+						list: [{ $skip: (Number(input.page) - 1) * Number(input.limit) }, { $limit: Number(input.limit) }],
+						metaCounter: [{ $count: 'total' }],
+					},
+				},
+			])
+			.exec();
+		if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
+		return result[0];
 	}
 
 	public async updateMemberByAdmin(): Promise<string> {

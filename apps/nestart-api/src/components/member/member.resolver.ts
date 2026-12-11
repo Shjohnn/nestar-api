@@ -1,8 +1,8 @@
 import { Mutation, Resolver, Query, Args } from '@nestjs/graphql';
 import { MemberService } from './member.service.js';
 import { InternalServerErrorException, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
-import { LoginInput, MemberInput } from '../../libs/dto/member/member.input.js';
-import { Member } from '../../libs/dto/member/member.js';
+import { LoginInput, MemberInput,AgentsInquiry,MembersInquiry } from '../../libs/dto/member/member.input.js';
+import { Member,Members } from '../../libs/dto/member/member.js';
 import { AuthGuard } from '../auth/guards/auth.guard.js';
 import { AuthMember } from '../auth/decorators/authMember.decorator.js';
 import { MemberType } from '../../libs/enums/member.enum.js';
@@ -72,6 +72,15 @@ export class MemberResolver {
 	return this.memberService.getMember(memberId, targetId);
 	}
 
+		@UseGuards(WithoutGuard)
+	@Query(() => Members)
+	public async getAgents(
+		@Args('input') input: AgentsInquiry,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Members> {
+		console.log('Query getAgents');
+		return await this.memberService.getAgents(memberId, input);
+	}
 	//ADMIN
 
 	//Authorization

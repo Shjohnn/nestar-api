@@ -1,0 +1,7 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: ""
+variables: ""
+settings: {}
+order: 7000
