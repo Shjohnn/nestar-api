@@ -9,6 +9,8 @@ import { MemberType } from '../../libs/enums/member.enum.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 import type { ObjectId } from 'mongoose';
+import { shapeIntoMongoObjectId } from '../../libs/config.js';
+import { WithoutGuard } from '../auth/guards/without.guard.js';
 
 @Resolver()
 export class MemberResolver {
@@ -61,11 +63,13 @@ export class MemberResolver {
 	}
 
 
-
-	@Query(() => String)
-	public async getMember(): Promise<string> {
-		console.log('Query getMember');
-		return this.memberService.getMember();
+	@UseGuards(WithoutGuard)
+	@Query(() => Member)
+	public async getMember(@Args('memberId') input: string, @AuthMember('_id') memberId: ObjectId): Promise<Member> {
+	console.log('Query: getMember');
+	console.log('memberId:', memberId);
+	const targetId = shapeIntoMongoObjectId(input);
+	return this.memberService.getMember(memberId, targetId);
 	}
 
 	//ADMIN

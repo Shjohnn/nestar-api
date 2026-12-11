@@ -1,0 +1,42 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  query GetMember {
+      getMember(memberId: null) {
+          _id
+          memberType
+          memberStatus
+          memberAuthType
+          memberPhone
+          memberNick
+          memberFullName
+          memberImage
+          memberAddress
+          memberDesc
+          memberProperties
+          memberArticles
+          memberFollowers
+          memberFollowings
+          memberPoints
+          memberLikes
+          memberViews
+          memberComments
+          memberRank
+          memberWarnings
+          memberBlocks
+          deletedAt
+          createdAt
+          updatedAt
+          accessToken
+      }
+  }
+variables: "{\r
+
+  \    \"input\":\"6b1a1f009e4008a12cff4737\"\r
+
+  }"
+settings: {}
+schema:
+  source: auto
+order: 6000
