@@ -1,0 +1,12 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  query GetAllMembersByAdmin {
+      getAllMembersByAdmin(input: null)
+  }
+variables: ""
+settings: {}
+schema:
+  source: auto
+order: 8000
