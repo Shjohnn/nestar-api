@@ -5,9 +5,10 @@ import { LoginInput, MemberInput } from '../../libs/dto/member/member.input.js';
 import { Member } from '../../libs/dto/member/member.js';
 import { AuthGuard } from '../auth/guards/auth.guard.js';
 import { AuthMember } from '../auth/decorators/authMember.decorator.js';
-import { ObjectId } from 'bson';
 import { MemberType } from '../../libs/enums/member.enum.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
+import { MemberUpdate } from '../../libs/dto/member/member.update.js';
+import type { ObjectId } from 'mongoose';
 
 @Resolver()
 export class MemberResolver {
@@ -28,16 +29,8 @@ export class MemberResolver {
 			return this.memberService.login(input);
 		
 	}
- //Authentication
- @UseGuards(AuthGuard)
-	@Mutation(() => String)
-	public async updateMember(@AuthMember('_id') memberId:ObjectId): Promise<string> {
-		console.log('Mutation updateMember');
-		console.log(typeof memberId);
-		return this.memberService.updateMember();
-	}
 
-	 @UseGuards(AuthGuard)
+		 @UseGuards(AuthGuard)
 	@Mutation(() => String)
 	public async checkAuth(@AuthMember('memberNick') memberNick:string): Promise<string> {
 		console.log('Mutation checkAuth');
@@ -53,6 +46,21 @@ export class MemberResolver {
 		console.log('checkAuthRoles authMember:', authMember);
 		return `hi ${authMember.memberNick}, you are ${authMember.memberType}!`;
 	}
+
+
+ //Authentication
+	@UseGuards(AuthGuard)
+	@Mutation(() => Member)
+	public async updateMember(
+	@Args('input') input: MemberUpdate,
+	@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
+	console.log('Mutation: updateMember');
+	delete input._id;
+	return this.memberService.updateMember(memberId, input);
+	}
+
+
 
 	@Query(() => String)
 	public async getMember(): Promise<string> {

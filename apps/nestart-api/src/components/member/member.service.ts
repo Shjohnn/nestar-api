@@ -1,11 +1,12 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, ObjectId } from 'mongoose';
 import { Member } from '../../libs/dto/member/member.js';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input.js';
 import { MemberStatus } from '../../libs/enums/member.enum.js';
 import { Message } from '../../libs/enums/common.enum.js';
 import { AuthService } from '../auth/auth.service.js';
+import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 
 
 @Injectable()
@@ -56,8 +57,24 @@ public async login(input: LoginInput): Promise<Member> {
 	return response;
 }
 
-	public async updateMember(): Promise<string> {
-		return 'updateMember executed';
+	public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Member> {
+// 		if (input.memberPassword) {
+//   input.memberPassword = await this.authService.hashPassword(input.memberPassword);
+// }
+	const result = await this.memberModel //type olib tashlandi
+		.findOneAndUpdate(
+		{
+			_id: memberId,
+			memberStatus: MemberStatus.ACTIVE,
+		},
+		input,
+		{ new: true },
+		)
+		.exec();
+	if (!result) throw new InternalServerErrorException(Message.UPLOAD_FAILED);
+
+	result.accessToken = await this.authService.createToken(result);
+	return result;
 	}
 
 	public async getMember(): Promise<string> {
