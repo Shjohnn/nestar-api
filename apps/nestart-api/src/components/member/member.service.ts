@@ -7,11 +7,11 @@ import { MemberStatus,MemberType } from '../../libs/enums/member.enum.js';
 import { Message ,Direction } from '../../libs/enums/common.enum.js';
 import { AuthService } from '../auth/auth.service.js';
 import { MemberUpdate } from '../../libs/dto/member/member.update.js';
-import type { T } from '../../libs/types/common.js';
 import { ViewService } from '../view/view.service.js';
 import { aw, V } from 'vitest/dist/chunks/reporters.nr4dxCkA.js';
 import { ViewGroup } from '../../libs/enums/view.enum.js';
 import { AgentsInquiry, MembersInquiry } from '../../libs/dto/member/member.input.js';
+import { StatisticModifier, T } from '../../libs/types/common';
 
 @Injectable()
 export class MemberService {
@@ -161,5 +161,14 @@ public async login(input: LoginInput): Promise<Member> {
 		const result = await this.memberModel.findOneAndUpdate({ _id: input._id }, input, { new: true }).exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 		return result;
+	}
+
+	public async memberStatsEditor(input: StatisticModifier): Promise<Member> {
+		const { _id, targetKey, modifier } = input; // @ts-ignore
+		return await this.memberModel.findOneAndUpdate(
+			_id, 
+			{ $inc: { [targetKey]: modifier } }, 
+			{ new: true })
+			.exec();
 	}
 }

@@ -1,0 +1,36 @@
+$kind: graphql-request
+url: localhost:3007/graphql
+query: |
+  mutation CreateProperty {
+      createProperty(input: null) {
+          _id
+          propertyType
+          propertyStatus
+          propertyLocation
+          propertyAddress
+          propertyTitle
+          propertyPrice
+          propertySquare
+          propertyBeds
+          propertyRooms
+          propertyViews
+          propertyLikes
+          propertyComments
+          propertyRank
+          propertyImages
+          propertyDesc
+          propertyBarter
+          propertyRent
+          memberId
+          soldAt
+          deletedAt
+          constructedAt
+          createdAt
+          updatedAt
+      }
+  }
+variables: ""
+settings: {}
+schema:
+  source: auto
+order: 1000
