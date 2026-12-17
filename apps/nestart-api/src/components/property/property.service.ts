@@ -79,7 +79,7 @@ export class PropertyService {
 
 		const search: T = {
 			_id: input._id,
-			memberId: memberId,
+			memberId: memberId, 
 			propertyStatus: PropertyStatus.ACTIVE,
 		};
 

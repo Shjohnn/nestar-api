@@ -1,0 +1,90 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  query GetAgentProperties($input: AgentPropertiesInquiry!) {
+      getAgentProperties(input: $input) {
+          list {
+              _id
+              propertyType
+              propertyStatus
+              propertyLocation
+              propertyAddress
+              propertyTitle
+              propertyPrice
+              propertySquare
+              propertyBeds
+              propertyRooms
+              propertyViews
+              propertyLikes
+              propertyComments
+              propertyRank
+              propertyImages
+              propertyDesc
+              propertyBarter
+              propertyRent
+              memberId
+              soldAt
+              deletedAt
+              constructedAt
+              createdAt
+              updatedAt
+              memberData {
+                  _id
+                  memberType
+                  memberStatus
+                  memberAuthType
+                  memberPhone
+                  memberNick
+                  memberFullName
+                  memberImage
+                  memberAddress
+                  memberDesc
+                  memberProperties
+                  memberArticles
+                  memberFollowers
+                  memberFollowings
+                  memberPoints
+                  memberLikes
+                  memberViews
+                  memberComments
+                  memberRank
+                  memberWarnings
+                  memberBlocks
+                  deletedAt
+                  createdAt
+                  updatedAt
+                  accessToken
+              }
+          }
+      }
+  }
+variables: "{\r
+
+  \    \"input\":{\r
+
+  \        \"page\":1,\r
+
+  \        \"limit\":5,\r
+
+  \        \"sort\":\"createdAt\",\r
+
+  \        \"direction\":\"DESC\",\r
+
+  \        \"search\":{\r
+
+  \            \r
+
+  \        }\r
+
+  \    }\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{agent}}"
+schema:
+  source: auto
+order: 5000

@@ -78,7 +78,7 @@ export class PropertyResolver {
 		return await this.propertyService.getAgentProperties(memberId, input);
 	}
 
-	/** ADMIN */
+	// ADMIN 
 
 	@Roles(MemberType.ADMIN)
 	@UseGuards(RolesGuard)

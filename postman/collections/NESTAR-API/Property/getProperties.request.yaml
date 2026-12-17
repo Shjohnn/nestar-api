@@ -1,0 +1,62 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  query GetProperties($input: PropertiesInquiry!) {
+      getProperties(input: $input) {
+          list {
+              _id
+              propertyType
+              propertyStatus
+              propertyLocation
+              propertyAddress
+              propertyTitle
+              propertyPrice
+              propertySquare
+              propertyBeds
+              propertyRooms
+              propertyViews
+              propertyLikes
+              propertyComments
+              propertyRank
+              propertyImages
+              propertyDesc
+              propertyBarter
+              propertyRent
+              memberId
+              soldAt
+              deletedAt
+              constructedAt
+              createdAt
+              updatedAt
+          }
+          metaCounter {
+              total
+          }
+      }
+  }
+variables: "{\r
+
+  \    \"input\":{\r
+
+  \        \"page\":1,\r
+
+  \        \"limit\":5,\r
+
+  \        \"sort\":\"propertyRank\",\r
+
+  \        \"direction\":\"DESC\",\r
+
+  \        \"search\":{\r
+
+  \            \"pricesRange\":{\"start\":10,\"end\":2002200}\r
+
+  \        }\r
+
+  \    }\r
+
+  }"
+settings: {}
+schema:
+  source: auto
+order: 4000

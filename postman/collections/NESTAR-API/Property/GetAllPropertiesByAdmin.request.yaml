@@ -1,0 +1,12 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  query GetAllPropertiesByAdmin {
+      getAllPropertiesByAdmin(input: null)
+  }
+variables: ""
+settings: {}
+schema:
+  source: auto
+order: 6000

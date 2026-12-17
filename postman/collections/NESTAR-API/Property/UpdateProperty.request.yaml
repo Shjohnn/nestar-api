@@ -1,0 +1,51 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  mutation UpdateProperty($input:PropertyUpdate!) {
+      updateProperty(input: $input) {
+          _id
+          propertyType
+          propertyStatus
+          propertyLocation
+          propertyAddress
+          propertyTitle
+          propertyPrice
+          propertySquare
+          propertyBeds
+          propertyRooms
+          propertyViews
+          propertyLikes
+          propertyComments
+          propertyRank
+          propertyImages
+          propertyDesc
+          propertyBarter
+          propertyRent
+          memberId
+          soldAt
+          deletedAt
+          constructedAt
+          createdAt
+          updatedAt
+      }
+  }
+variables: "{\r
+
+  \    \"input\":{\r
+
+  \        \"_id\":\"6b2008968211a4f6e479fe8b\",\r
+
+  \        \"propertyAddress\":\"Chuncheon City\"\r
+
+  \    }\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{agent}}"
+schema:
+  source: auto
+order: 3000
