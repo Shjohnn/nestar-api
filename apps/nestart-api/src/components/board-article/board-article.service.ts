@@ -16,7 +16,6 @@ import { StatisticModifier, T } from '../../libs/types/common.js';
 import { BoardArticleStatus } from '../../libs/enums/board-article.enum.js';
 import { BoardArticleUpdate } from '../../libs/dto/board-article/board-article.update.js';
 import { lookupMember } from '../../libs/config.js';
-import { a } from 'vitest/dist/chunks/suite.B2jumIFP.js';
 
 @Injectable()
 export class BoardArticleService {

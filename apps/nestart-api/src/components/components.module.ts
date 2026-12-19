@@ -1,22 +1,23 @@
 import { Module } from '@nestjs/common';
-import { MemberModule } from './member/member.module';
-import { PropertyModule } from './property/property.module';
-import { AuthModule } from './auth/auth.module';
-import { CommentModule } from './comment/comment.module';
-import { LikeModule } from './like/like.module';
-import { ViewModule } from './view/view.module';
-import { FollowModule } from './follow/follow.module';
-import { BoardArticleModule } from './board-article/board-article.module';
+import { MemberModule } from './member/member.module.js';
+import { PropertyModule } from './property/property.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { LikeModule } from './like/like.module.js';
+import { ViewModule } from './view/view.module.js';
+import { FollowModule } from './follow/follow.module.js';
+import { BoardArticleModule } from './board-article/board-article.module.js';
+import { CommentModule } from './comments/comments.module';
 
 @Module({
-  imports: [
-    MemberModule, 
-    PropertyModule, 
-    AuthModule, 
-    CommentModule, 
-    LikeModule, 
-    ViewModule,
-    FollowModule, 
-    BoardArticleModule]
+	imports: [
+		MemberModule,
+		AuthModule,
+		PropertyModule,
+		BoardArticleModule,
+		LikeModule,
+		ViewModule,
+		FollowModule,
+		CommentModule,
+	],
 })
 export class ComponentsModule {}
