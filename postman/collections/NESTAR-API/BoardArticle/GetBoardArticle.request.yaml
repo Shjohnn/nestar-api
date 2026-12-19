@@ -1,0 +1,60 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  query GetBoardArticle($input: String!) {
+      getBoardArticle(input: $input) {
+          _id
+          articleCategory
+          articleStatus
+          articleTitle
+          articleContent
+          articleImage
+          articleViews
+          articleLikes
+          articleComments
+          memberId
+          createdAt
+          updatedAt
+          memberData {
+              _id
+              memberType
+              memberStatus
+              memberAuthType
+              memberPhone
+              memberNick
+              memberFullName
+              memberImage
+              memberAddress
+              memberDesc
+              memberProperties
+              memberArticles
+              memberFollowers
+              memberFollowings
+              memberPoints
+              memberLikes
+              memberViews
+              memberComments
+              memberRank
+              memberWarnings
+              memberBlocks
+              deletedAt
+              createdAt
+              updatedAt
+              accessToken
+          }
+      }
+  }
+variables: "{\r
+
+  \    \"input\":\"6b263b029ec4451f0c3a9f5e\"\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{user}}"
+schema:
+  source: auto
+order: 2000
