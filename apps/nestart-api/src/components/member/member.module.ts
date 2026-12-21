@@ -1,20 +1,32 @@
 import { Module } from '@nestjs/common';
-import { MemberResolver } from './member.resolver.js';
-import { MemberService } from './member.service.js';
+import { MemberResolver } from './member.resolver';
+import { MemberService } from './member.service';
 import { MongooseModule } from '@nestjs/mongoose';
-import MemberSchema from '../../schemas/Member.model.js';
-import { AuthModule } from '../auth/auth.module.js';
-import { ViewModule } from '../view/view.module.js';
-import { LikeModule } from '../like/like.module.js';
+import MemberSchema from '../../schemas/Member.model';
+import { AuthModule } from '../auth/auth.module';
+import { ViewModule } from '../view/view.module';
+import { LikeModule } from '../like/like.module';
+import FollowSchema from '../../schemas/Follow.model';
 
 @Module({
-  imports: [ 
-    MongooseModule.forFeature([{name: "Member", schema: MemberSchema}]),
-    AuthModule,
-    ViewModule,
-    LikeModule
-],
-  providers: [MemberResolver, MemberService, ],
-  exports: [MemberService],
+	imports: [
+		MongooseModule.forFeature([
+			{
+				name: 'Member',
+				schema: MemberSchema,
+			},
+		]),
+		MongooseModule.forFeature([
+			{
+				name: 'Follow',
+				schema: FollowSchema,
+			},
+		]),
+		AuthModule,
+		ViewModule,
+		LikeModule,
+	],
+	providers: [MemberResolver, MemberService],
+	exports: [MemberService],
 })
 export class MemberModule {}
