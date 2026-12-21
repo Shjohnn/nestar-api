@@ -1,0 +1,25 @@
+$kind: graphql-request
+url: localhost:3007/graphql
+query: |
+  mutation Unsubscribe($input: String!) {
+      unsubscribe(input: $input) {
+          _id
+          followingId
+          followerId
+          createdAt
+          updatedAt
+      }
+  }
+variables: "{\r
+
+  \    \"input\":\"6b1a1e3f9e4008a12cff4723\"\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{user}}"
+schema:
+  source: auto
+order: 2000

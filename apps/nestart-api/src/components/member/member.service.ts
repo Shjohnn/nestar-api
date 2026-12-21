@@ -94,7 +94,7 @@ export class MemberService {
 			targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
 			// meFollowed
 			// @ts-ignore
-			// targetMember.meFollowed = await this.checkSubscription(memberId, targetId);
+			targetMember.meFollowed = await this.checkSubscription(memberId, targetId);
 		}
 
 		return targetMember as unknown as Member;

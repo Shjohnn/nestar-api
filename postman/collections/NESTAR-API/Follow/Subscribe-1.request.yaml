@@ -1,0 +1,26 @@
+$kind: graphql-request
+name: Subscribe
+url: localhost:3007/graphql
+query: |
+  mutation Subscribe($input: String !) {
+      subscribe(input: $input) {
+          _id
+          followingId
+          followerId
+          createdAt
+          updatedAt
+      }
+  }
+variables: "{\r
+
+  \    \"input\":\"6b1a1e3f9e4008a12cff4723\"\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{user}}"
+schema:
+  source: auto
+order: 1000
