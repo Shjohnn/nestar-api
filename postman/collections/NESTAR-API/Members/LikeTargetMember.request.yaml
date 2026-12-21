@@ -1,0 +1,45 @@
+$kind: graphql-request
+description: ""
+url: localhost:3007/graphql
+query: |
+  mutation LikeTargetMember($input: String !) {
+      likeTargetMember(memberId: $input) {
+          _id
+          memberType
+          memberStatus
+          memberAuthType
+          memberPhone
+          memberNick
+          memberFullName
+          memberImage
+          memberAddress
+          memberDesc
+          memberProperties
+          memberArticles
+          memberFollowers
+          memberFollowings
+          memberPoints
+          memberLikes
+          memberViews
+          memberComments
+          memberRank
+          memberWarnings
+          memberBlocks
+          deletedAt
+          createdAt
+          updatedAt
+      }
+  }
+variables: "{\r
+
+  \    \"input\":\"6b1a1e3f9e4008a12cff4723\"\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{user}}"
+schema:
+  source: auto
+order: 10000

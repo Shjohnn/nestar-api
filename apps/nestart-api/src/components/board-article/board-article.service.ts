@@ -16,6 +16,9 @@ import { StatisticModifier, T } from '../../libs/types/common.js';
 import { BoardArticleStatus } from '../../libs/enums/board-article.enum.js';
 import { BoardArticleUpdate } from '../../libs/dto/board-article/board-article.update.js';
 import { lookupMember } from '../../libs/config.js';
+import { LikeService } from '../like/like.service.js';
+import { LikeInput } from '../../libs/dto/like/like.input.js';
+import { LikeGroup } from '../../libs/enums/like.enum.js';
 
 @Injectable()
 export class BoardArticleService {
@@ -24,6 +27,7 @@ export class BoardArticleService {
 		private memberService: MemberService,
 		private readonly viewService: ViewService,
 		private readonly authService: AuthService,
+		private readonly likeService: LikeService,
 	) {}
 
 	public async createBoardArticle(memberId: ObjectId, input: BoardArticleInput): Promise<BoardArticle> {
@@ -47,8 +51,8 @@ export class BoardArticleService {
 			_id: articleId,
 			articleStatus: BoardArticleStatus.ACTIVE,
 		};
-
-		const targetBoardArticle = await this.boardArticleModel.findOne(search).lean().exec();//lean article ni modify qlsh imkonini berad
+		// @ts-ignore
+		const targetBoardArticle: BoardArticle = await this.boardArticleModel.findOne(search).lean().exec();
 		if (!targetBoardArticle) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 		if (memberId) {
@@ -58,15 +62,16 @@ export class BoardArticleService {
 				await this.boardArticleStatsEditor({ _id: articleId, targetKey: 'articleViews', modifier: 1 });
 				targetBoardArticle.articleViews++;
 			}
-		}
 
-		targetBoardArticle.memberData = (await this.memberService.getMember(
-			memberId,
-			targetBoardArticle.memberId,
-		)) as unknown as typeof targetBoardArticle.memberData;
+			// meLiked
+			const likeInput: LikeInput = { memberId: memberId, likeRefId: articleId, likeGroup: LikeGroup.ARTICLE };
+			targetBoardArticle.meLiked = await this.likeService.checkLikeExistence(likeInput);
+		}
+		// @ts-ignore
+		targetBoardArticle.memberData = await this.memberService.getMember(null, targetBoardArticle.memberId);
 		return targetBoardArticle;
 	}
-
+	
 	public async updateBoardArticle(memberId: ObjectId, input: BoardArticleUpdate): Promise<BoardArticle> {
 		const { articleStatus } = input;
 		const search: T = {
@@ -122,6 +127,31 @@ export class BoardArticleService {
 		return result[0];
 	}
 
+	public async likeTargetBoardArticle(memberId: ObjectId, likeRefId: ObjectId): Promise<BoardArticle> {
+		// @ts-ignore
+		const target: BoardArticle = await this.boardArticleModel
+			.findOne({ _id: likeRefId, articleStatus: BoardArticleStatus.ACTIVE })
+			.exec();
+		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
+
+		const input: LikeInput = {
+			memberId: memberId,
+			likeRefId: likeRefId,
+			likeGroup: LikeGroup.ARTICLE,
+		};
+
+		// Like Toggle
+		const modifier: number = await this.likeService.toggleLike(input);
+		const result = await this.boardArticleStatsEditor({
+			_id: likeRefId,
+			targetKey: 'articleLikes',
+			modifier: modifier,
+		});
+		if (!result) throw new InternalServerErrorException(Message.SOMETHING_WENT_WRONG);
+
+		return result;
+	}
+	
 	/*ADMIN*/
 	public async getBoardArticlesByAdmin(memberId: ObjectId, input: AllBoardArticlesInquiry): Promise<BoardArticles> {
 		const { articleCategory, articleStatus } = input.search;

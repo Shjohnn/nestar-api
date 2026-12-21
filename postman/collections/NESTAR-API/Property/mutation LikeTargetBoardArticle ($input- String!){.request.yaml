@@ -1,0 +1,7 @@
+$kind: graphql-request
+name: "mutation LikeTargetBoardArticle ($input: String!){"
+url: ""
+query: ""
+variables: ""
+settings: {}
+order: 9000
