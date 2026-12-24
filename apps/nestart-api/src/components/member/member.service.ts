@@ -15,7 +15,7 @@ import { LikeGroup } from '../../libs/enums/like.enum.js';
 import { LikeInput } from '../../libs/dto/like/like.input.js';
 import { LikeService } from '../like/like.service.js';
 import { Follower, Following , MeFollowed} from '../../libs/dto/follow/follow.js';
-
+import { lookupAuthMemberLiked } from '../../libs/config.js';
 
 
 @Injectable()
@@ -107,7 +107,7 @@ export class MemberService {
 		return result ? [{ followerId: followerId, followingId: followingId, myFollowing: true }] : [];
 	}
 	
-	public async getAgents(memberId: ObjectId | null, input: AgentsInquiry): Promise<Members> {
+public async getAgents(memberId: ObjectId, input: AgentsInquiry): Promise<Members> {
 		const { text } = input.search;
 		const match: T = { memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE };
 		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
@@ -120,7 +120,11 @@ export class MemberService {
 				{ $sort: sort },
 				{
 					$facet: {
-						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }],
+						list: [
+							{ $skip: (input.page - 1) * input.limit },
+							{ $limit: input.limit }, //
+							lookupAuthMemberLiked(memberId),
+						],
 						metaCounter: [{ $count: 'total' }],
 					},
 				},
@@ -130,7 +134,6 @@ export class MemberService {
 
 		return result[0];
 	}
-
 	//LIKE
 	public async likeTargetMember(memberId: ObjectId, likeRefId: ObjectId): Promise<Member> {
 		// @ts-ignore

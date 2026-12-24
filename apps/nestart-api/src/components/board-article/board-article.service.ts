@@ -15,7 +15,7 @@ import { ViewGroup } from '../../libs/enums/view.enum.js';
 import { StatisticModifier, T } from '../../libs/types/common.js';
 import { BoardArticleStatus } from '../../libs/enums/board-article.enum.js';
 import { BoardArticleUpdate } from '../../libs/dto/board-article/board-article.update.js';
-import { lookupMember } from '../../libs/config.js';
+import { lookupAuthMemberLiked, lookupMember } from '../../libs/config.js';
 import { LikeService } from '../like/like.service.js';
 import { LikeInput } from '../../libs/dto/like/like.input.js';
 import { LikeGroup } from '../../libs/enums/like.enum.js';
@@ -114,6 +114,7 @@ export class BoardArticleService {
 							{ $skip: (input.page - 1) * input.limit },
 							{ $limit: input.limit },
 							// meLiked
+							lookupAuthMemberLiked(memberId),
 							lookupMember,
 							{ $unwind: '$memberData' },
 						],
