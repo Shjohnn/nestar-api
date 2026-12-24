@@ -79,7 +79,7 @@ export class BoardArticleService {
 			memberId: memberId,
 			articleStatus: BoardArticleStatus.ACTIVE,
 		};
-		const result = await this.boardArticleModel.findByIdAndUpdate(search, input, { new: true }).lean().exec();
+		const result = await this.boardArticleModel.findOneAndUpdate(search, input, { new: true }).lean().exec();
 		if (!result) throw new InternalServerErrorException(Message.UPLOAD_FAILED);
 
 		if (articleStatus === BoardArticleStatus.DELETE) {
@@ -191,7 +191,7 @@ export class BoardArticleService {
 			_id: input._id,
 			articleStatus: BoardArticleStatus.ACTIVE,
 		};
-		const result = await this.boardArticleModel.findByIdAndUpdate(search, input, { new: true }).lean().exec();
+		const result = await this.boardArticleModel.findOneAndUpdate(search, input, { new: true }).lean().exec();
 		if (!result) throw new InternalServerErrorException(Message.UPLOAD_FAILED);
 
 		if (articleStatus === BoardArticleStatus.DELETE) {

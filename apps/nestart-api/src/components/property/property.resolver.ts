@@ -17,6 +17,7 @@ import { WithoutGuard } from '../auth/guards/without.guard.js';
 import { shapeIntoMongoObjectId } from '../../libs/config.js';
 import { PropertyUpdate } from '../../libs/dto/property/property.update.js';
 import { AuthGuard } from '../auth/guards/auth.guard.js';
+import { OrdinaryInquiry } from '../../libs/dto/property/property.input.js';
 
 @Resolver()
 export class PropertyResolver {
@@ -66,6 +67,27 @@ export class PropertyResolver {
 	): Promise<Properties> {
 		console.log('Query: getProperties');
 		return await this.propertyService.getProperties(memberId, input);
+	}
+
+		@UseGuards(AuthGuard)
+	@Query((returns) => Properties)
+	public async getFavorites(
+		@Args('input') input: OrdinaryInquiry,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Properties> {
+		console.log('Query: getFavorites');
+		return await this.propertyService.getFavorites(memberId, input);
+	}
+
+	
+	@UseGuards(AuthGuard)
+	@Query((returns) => Properties)
+	public async getVisited(
+		@Args('input') input: OrdinaryInquiry,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Properties> {
+		console.log('Query: getVisited');
+		return await this.propertyService.getVisited(memberId, input);
 	}
 
 	@Roles(MemberType.AGENT)

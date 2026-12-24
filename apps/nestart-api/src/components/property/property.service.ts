@@ -20,6 +20,7 @@ import { lookupAuthMemberLiked, lookupMember, shapeIntoMongoObjectId } from '../
 import { LikeService } from '../like/like.service.js';
 import { LikeGroup } from '../../libs/enums/like.enum.js';
 import { LikeInput } from '../../libs/dto/like/like.input.js';
+import { OrdinaryInquiry } from '../../libs/dto/property/property.input.js';
 
 @Injectable()
 export class PropertyService {
@@ -173,6 +174,15 @@ export class PropertyService {
 			});
 		}
 	}
+
+		public async getFavorites(memberId: ObjectId, input: OrdinaryInquiry): Promise<Properties> {
+		return await this.likeService.getFavoriteProperties(memberId, input);
+	}
+
+	public async getVisited(memberId: ObjectId, input: OrdinaryInquiry): Promise<Properties> {
+		return await this.viewService.getVisitedProperties(memberId, input);
+	}
+
 
 	public async getAgentProperties(memberId: ObjectId, input: AgentPropertiesInquiry): Promise<Properties> {
 		const { propertyStatus } = input.search;

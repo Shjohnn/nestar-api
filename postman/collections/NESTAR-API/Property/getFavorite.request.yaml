@@ -1,0 +1,60 @@
+$kind: graphql-request
+url: localhost:3007/graphql
+query: |
+  query GetFavorites($input: OrdinaryInquiry!) {
+      getFavorites(input: $input) {
+          list {
+              _id
+              propertyType
+              propertyStatus
+              propertyLocation
+              propertyAddress
+              propertyTitle
+              propertyPrice
+              propertySquare
+              propertyBeds
+              propertyRooms
+              propertyViews
+              propertyLikes
+              propertyComments
+              propertyRank
+              propertyImages
+              propertyDesc
+              propertyBarter
+              propertyRent
+              memberId
+              soldAt
+              deletedAt
+              constructedAt
+              createdAt
+              updatedAt
+              meLiked {
+                  memberId
+                  likeRefId
+                  myFavorite
+              }
+          }
+          metaCounter {
+              total
+          }
+      }
+  }
+variables: "{\r
+
+  \    \"input\":{\r
+
+  \        \"page\":1,\r
+
+  \        \"limit\":5\r
+
+  \    }\r
+
+  }"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{user}}"
+schema:
+  source: auto
+order: 10000
