@@ -1,0 +1,4 @@
+$kind: websocket-message
+content: "{\r\n    \"event\":\"message\"\r\n}"
+contentType: text
+order: 1000

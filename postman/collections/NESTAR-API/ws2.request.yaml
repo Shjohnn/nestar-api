@@ -1,0 +1,6 @@
+$kind: websocket-request
+description: ""
+url: ws://localhost:3007
+settings: {}
+messages: .resources/ws2.resources/messages
+order: 9000
